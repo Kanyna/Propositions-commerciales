@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avancement Projet - BR Assurances</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .date-badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .progress-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+        
+        .progress-table thead th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+        
+        .progress-table thead th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+        
+        .progress-table thead th:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .progress-table tbody tr {
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-table tbody tr:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .progress-table tbody td {
+            padding: 18px 15px;
+            border-top: 1px solid #dee2e6;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .progress-table tbody td:first-child {
+            border-left: 1px solid #dee2e6;
+            border-radius: 10px 0 0 10px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .progress-table tbody td:last-child {
+            border-right: 1px solid #dee2e6;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .status-80 {
+            background: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%);
+            color: white;
+        }
+        
+        .status-50 {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #856404;
+        }
+        
+        .status-progress {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #856404;
+        }
+        
+        .status-todo {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+        }
+        
+        .comment-cell {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .data-list {
+            margin-top: 8px;
+            padding-left: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .data-list li {
+            margin: 5px 0;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .process-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .process-card {
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .process-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+        
+        .current-process {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .current-process::before {
+            background: #999;
+        }
+        
+        .new-process {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        }
+        
+        .new-process::before {
+            background: #28a745;
+        }
+        
+        .process-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+        
+        .process-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .current-process .process-title {
+            color: #666;
+        }
+        
+        .new-process .process-title {
+            color: #28a745;
+        }
+        
+        .process-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .phase-container {
+            margin: 25px 0;
+        }
+        
+        .phase-title {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .current-process .phase-title {
+            border-left: 5px solid #999;
+        }
+        
+        .step {
+            background: white;
+            padding: 15px 20px;
+            margin: 10px 0 10px 20px;
+            border-radius: 8px;
+            position: relative;
+            transition: all 0.3s ease;
+            border-left: 3px solid #ddd;
+        }
+        
+        .step:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .step-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .step-description {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .unified-process {
+            margin-top: 20px;
+        }
+        
+        .unified-step {
+            background: white;
+            padding: 20px;
+            margin: 12px 0;
+            border-radius: 10px;
+            position: relative;
+            transition: all 0.3s ease;
+            border-left: 5px solid #28a745;
+        }
+        
+        .unified-step:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .unified-step-number {
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #28a745;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1em;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .unified-step-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #28a745;
+            margin-left: 25px;
+            margin-bottom: 8px;
+        }
+        
+        .unified-step-description {
+            color: #666;
+            margin-left: 25px;
+            line-height: 1.5;
+        }
+        
+        .simplification-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .simplification-badge span {
+            font-size: 2em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .highlight-box {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .highlight-box strong {
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .flow-arrow-container {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 1.5em;
+            color: #999;
+        }
+        
+        @media (max-width: 968px) {
+            .process-comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-table {
+                font-size: 0.9em;
+            }
+            
+            .progress-table thead th,
+            .progress-table tbody td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Avancement du Projet</h1>
+            <p>Migration BR Assurances vers TOTIPOT</p>
+            <div class="date-badge">Mise à jour : Novembre 2025 - Version 2</div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">
+                    <span>🚀</span>
+                    État d'Avancement des Modules
+                </h2>
+                
+                <table class="progress-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Module</th>
+                            <th style="width: 15%;">Avancement</th>
+                            <th style="width: 60%;">Commentaire</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>📋 Fiche client</td>
+                            <td>
+                                <span class="status-badge status-80">80%</span>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 80%;"></div>
+                                </div>
+                            </td>
+                            <td class="comment-cell">
+                                <strong>Liste des données des fiches de synthèse complétée :</strong>
+                                <ul class="data-list">
+                                    <li>✓ Fiches particuliers</li>
+                                    <li>✓ Fiches entreprises</li>
+                                    <li>⚙️ Finalisation en cours</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>🤝 Échange de leads avec partenaires</td>
+                            <td>
+                                <span class="status-badge status-80">80%</span>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 80%;"></div>
+                                </div>
+                            </td>
+                            <td class="comment-cell">
+                                Configuration avancée du système d'échange de leads
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>📦 Reprise des données</td>
+                            <td>
+                                <span class="status-badge status-50">50%</span>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 50%;"></div>
+                                </div>
+                            </td>
+                            <td class="comment-cell">
+                                <strong>Extraction des données réalisée à 90%</strong>
+                                <ul class="data-list">
+                                    <li>✓ Données principales extraites</li>
+                                    <li>⚡ Reste : Reprise des contacts (volumétrie importante)</li>
+                                    <li>📝 À faire : Mise en forme dans Excel</li>
+                                    <li>📥 À faire : Imports dans l'application</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>🎯 Pipeline de prospection</td>
+                            <td><span class="status-badge status-todo">À valider</span></td>
+                            <td class="comment-cell">
+                                <strong style="color: #667eea;">✨ Innovation majeure :</strong>
+                                <div style="margin-top: 8px; padding: 12px; background: rgba(102,126,234,0.1); border-radius: 8px;">
+                                    <strong>Fusion des 3 procédures en une seule continue</strong><br>
+                                    <span style="font-size: 0.95em; color: #666;">→ Plus simple à suivre et à gérer</span>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    ⏳ Reste à compléter avec l'ensemble des données
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>🔔 Automatisation des rappels</td>
+                            <td><span class="status-badge status-progress">⚡ En cours</span></td>
+                            <td class="comment-cell">
+                                Intégration dans le pipeline (procédure de prospection unique)
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="simplification-badge">
+                <span>✨</span>
+                La Révolution : 3 Processus Fusionnés en 1 Seul Workflow Continu
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <span>🔄</span>
+                    Transformation du Processus Commercial
+                </h2>
+                
+                <div class="highlight-box">
+                    <strong>🎯 La Grande Innovation TOTIPOT :</strong> Au lieu de jongler entre 3 processus distincts (Besoins, Proposition, Souscription), vous suivez désormais UN SEUL workflow continu de bout en bout. Fini les changements d'écran et les pertes d'information !
+                </div>
+                
+                <div class="process-comparison">
+                    <div class="process-card current-process">
+                        <div class="process-header">
+                            <span class="process-icon">📚</span>
+                            <div class="process-title">Process Actuel Lya Protect</div>
+                            <p style="color: #666; font-weight: 600;">3 processus séparés à gérer</p>
+                        </div>
+                        
+                        <div class="process-steps">
+                            <div class="phase-container">
+                                <div class="phase-title">📝 PHASE 1 : BESOINS</div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Premier contact</div>
+                                    <div class="step-description">Identification du prospect</div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Qualification</div>
+                                    <div class="step-description">Évaluation du potentiel</div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Analyse besoins</div>
+                                    <div class="step-description">Compréhension des attentes</div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Validation besoins</div>
+                                    <div class="step-description">Confirmation avec le client</div>
+                                </div>
+                                
+                                <div class="flow-arrow-container">↓ Changement de processus</div>
+                            </div>
+                            
+                            <div class="phase-container">
+                                <div class="phase-title">💼 PHASE 2 : PROPOSITION</div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Recherche solutions</div>
+                                    <div class="step-description">Consultation du marché</div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Chiffrage</div>
+                                    <div class="step-description">Calcul des tarifs</div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Rédaction proposition</div>
+                                    <div class="step-description">Création du document</div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Envoi proposition</div>
+                                    <div class="step-description">Transmission au client</div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Relances</div>
+                                    <div class="step-description">Suivi des retours</div>
+                                </div>
+                                
+                                <div class="flow-arrow-container">↓ Changement de processus</div>
+                            </div>
+                            
+                            <div class="phase-container">
+                                <div class="phase-title">✍️ PHASE 3 : SOUSCRIPTION</div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Accord client</div>
+                                    <div class="step-description">Validation de la proposition</div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Constitution dossier</div>
+                                    <div class="step-description">Collecte des documents</div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Vérification</div>
+                                    <div class="step-description">Contrôle de complétude</div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Envoi compagnie</div>
+                                    <div class="step-description">Transmission à l'assureur</div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-title">Validation finale</div>
+                                    <div class="step-description">Confirmation souscription</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 25px; padding: 15px; background: rgba(255,255,255,0.7); border-radius: 8px; text-align: center;">
+                            <strong style="color: #ff6b6b;">⚠️ Problème :</strong><br>
+                            <span style="color: #666;">3 processus différents = Navigation complexe<br>Risque de perte d'informations entre les étapes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="process-card new-process">
+                        <div class="process-header">
+                            <span class="process-icon">🎯</span>
+                            <div class="process-title">Process Unifié TOTIPOT</div>
+                            <p style="color: #28a745; font-weight: 600;">1 seul workflow continu de A à Z</p>
+                        </div>
+                        
+                        <div class="unified-process">
+                            <div style="text-align: center; margin-bottom: 25px; padding: 15px; background: rgba(40,167,69,0.15); border-radius: 10px;">
+                                <strong style="color: #28a745; font-size: 1.2em;">🔗 Processus Continu et Fluide</strong><br>
+                                <span style="color: #666; font-size: 0.95em;">Tout s'enchaîne naturellement, sans rupture</span>
+                            </div>
+                            
+                            <div class="unified-step">
+                                <div class="unified-step-number">1</div>
+                                <div class="unified-step-title">📊 Infos & Besoins</div>
+                                <div class="unified-step-description">
+                                    Collecte complète des informations client et identification précise des besoins. Toutes les données sont centralisées et suivent le dossier.
+                                </div>
+                            </div>
+                            
+                            <div class="unified-step">
+                                <div class="unified-step-number">2</div>
+                                <div class="unified-step-title">🔄 Proposition en cours</div>
+                                <div class="unified-step-description">
+                                    Recherche active des meilleures solutions et chiffrage en temps réel. Le statut est visible immédiatement.
+                                </div>
+                            </div>
+                            
+                            <div class="unified-step">
+                                <div class="unified-step-number">3</div>
+                                <div class="unified-step-title">✍️ Rédaction proposition</div>
+                                <div class="unified-step-description">
+                                    Création automatique de la proposition commerciale avec toutes les informations déjà saisies. Zéro ressaisie.
+                                </div>
+                            </div>
+                            
+                            <div class="unified-step">
+                                <div class="unified-step-number">4</div>
+                                <div class="unified-step-title">📤 Proposé</div>
+                                <div class="unified-step-description">
+                                    Envoi de la proposition au client et activation automatique du suivi des relances. Le système vous alerte.
+                                </div>
+                            </div>
+                            
+                            <div class="unified-step">
+                                <div class="unified-step-number">5</div>
+                                <div class="unified-step-title">📝 Formalisation souscription</div>
+                                <div class="unified-step-description">
+                                    Accord client obtenu, passage automatique à la phase de formalisation. Tous les documents nécessaires sont générés.
+                                </div>
+                            </div>
+                            
+                            <div class="unified-step">
+                                <div class="unified-step-number">6</div>
+                                <div class="unified-step-title">✅ Complétude dossier</div>
+                                <div class="unified-step-description">
+                                    Vérification automatique de tous les documents requis. Checklist interactive pour ne rien oublier.
+                                </div>
+                            </div>
+                            
+                            <div class="unified-step">
+                                <div class="unified-step-number">7</div>
+                                <div class="unified-step-title">🚀 Envoi compagnie</div>
+                                <div class="unified-step-description">
+                                    Transmission sécurisée du dossier complet à la compagnie d'assurance. Confirmation automatique de réception.
+                                </div>
+                            </div>
+                            
+                            <div class="unified-step">
+                                <div class="unified-step-number">8</div>
+                                <div class="unified-step-title">🎉 Validation souscription</div>
+                                <div class="unified-step-description">
+                                    Confirmation finale de la souscription. Le contrat est actif, le client et l'équipe sont notifiés automatiquement.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 25px; padding: 15px; background: rgba(255,255,255,0.7); border-radius: 8px; text-align: center;">
+                            <strong style="color: #28a745;">✅ Avantage :</strong><br>
+                            <span style="color: #28a745; font-weight: 600;">Vision globale en permanence<br>Aucune information perdue, suivi parfait de A à Z</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 15px; margin-top: 40px;">
+                    <h3 style="font-size: 2em; margin-bottom: 25px; text-align: center;">🌟 Les Bénéfices Concrets</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 30px;">
+                        <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 25px; border-radius: 12px;">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">🔗</div>
+                            <div style="font-size: 1.2em; font-weight: bold; margin-bottom: 10px;">Continuité parfaite</div>
+                            <div style="font-size: 0.95em;">Plus de rupture entre les phases, tout s'enchaîne naturellement</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 25px; border-radius: 12px;">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">👁️</div>
+                            <div style="font-size: 1.2em; font-weight: bold; margin-bottom: 10px;">Vision globale</div>
+                            <div style="font-size: 0.95em;">Voyez où en est chaque dossier d'un simple coup d'œil</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 25px; border-radius: 12px;">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">💾</div>
+                            <div style="font-size: 1.2em; font-weight: bold; margin-bottom: 10px;">Zéro perte d'info</div>
+                            <div style="font-size: 0.95em;">Toutes les données suivent le dossier automatiquement</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 25px; border-radius: 12px;">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">⚡</div>
+                            <div style="font-size: 1.2em; font-weight: bold; margin-bottom: 10px;">Rapidité</div>
+                            <div style="font-size: 0.95em;">Plus besoin de chercher dans 3 endroits différents</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
